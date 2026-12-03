@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>研究选题向导 · 交互原型</title>
+<style>
+:root{color-scheme:light;--bg:#edf2f8;--sheet:#fff;--line:#dce5f0;--ink:#172944;--quiet:#4c607a;--blue:#245aca;--deep:#16386f;--soft:#eaf1ff;--green:#006954;--greenbg:#e6f5ee;--amber:#744c05;--amberbg:#fff0d6;--red:#a02b3b;--redbg:#ffedf0;--radius:17px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #6da0ff;outline-offset:3px}
+.top{background:#112747;color:white}.top-inner{width:min(1360px,100%);margin:auto;min-height:77px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 30px}
+.brand{display:flex;gap:12px;align-items:center;font-size:1.13rem;font-weight:750}.mark{width:37px;height:37px;border:1px solid #789cf1;border-radius:11px;background:#2550a0;display:grid;place-items:center}
+.brand small{font-size:.77rem;font-weight:500;display:block;color:#cad9f6;line-height:1.3}
+.top-actions,.actions,.pills,.form-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.top-actions{justify-content:flex-end}
+.shell{width:min(1360px,100%);margin:auto;padding:28px 30px 42px;display:grid;grid-template-columns:244px minmax(0,1fr);gap:22px}
+aside{align-self:start;position:sticky;top:15px;min-width:0}.nav,.side-meta,.panel,.card{background:var(--sheet);border:1px solid var(--line);border-radius:var(--radius)}
+.nav,.side-meta{padding:15px}.side-meta{margin-top:14px}.eyebrow{font-size:.78rem;letter-spacing:.11em;font-weight:750;color:#315b9c;text-transform:uppercase}
+.nav h2{margin:4px 8px 10px;font-size:1rem}.step{border:0;background:transparent;color:var(--ink);display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 10px;border-radius:10px;margin-top:3px;font-size:.92rem}.step:hover{background:#f0f5ff}.step[aria-current=step]{background:var(--soft);color:#174cac;font-weight:750}.step span:first-child{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:#e8eef5;font-variant-numeric:tabular-nums}.step[aria-current=step] span:first-child{background:var(--blue);color:white}
+.side-meta h3{margin:0;font-size:.93rem}.side-meta p{margin:5px 0;color:var(--quiet);font-size:.86rem}
+main{min-width:0}.hero{background:linear-gradient(112deg,#183568,#244e98);color:white;padding:28px 29px;border-radius:var(--radius);margin-bottom:16px}.hero .eyebrow{color:#d2e0ff}.hero h1{margin:4px 0 5px;font-size:clamp(1.55rem,4vw,2.1rem);line-height:1.32}.hero p{margin:0;color:#e0e9fb;max-width:720px}
+.panel{padding:22px;margin-bottom:14px}.panel h2,.card h3{margin:0 0 8px;line-height:1.42}.panel h2{font-size:1.24rem}.panel p,.card p{margin:6px 0}.quiet{color:var(--quiet)}.small{font-size:.87rem}
+.banner{padding:11px 14px;border:1px solid #d5e5fd;background:#f0f6ff;border-radius:11px;margin:0 0 14px}.banner.warning{color:var(--amber);background:var(--amberbg);border-color:#f5dc9e}.banner.error{color:var(--red);background:var(--redbg);border-color:#f1bac4}.banner.good{color:var(--green);background:var(--greenbg);border-color:#bddfce}
+.btn{border:1px solid #aebfe0;background:#fff;color:#224579;border-radius:9px;padding:8px 13px;font-weight:680;min-height:41px;font-size:.91rem}.btn:hover{background:#edf4ff}.btn.primary{border-color:var(--blue);background:var(--blue);color:white}.btn.primary:hover{background:#1b48aa}.btn.danger{color:var(--red);border-color:#e1a9b5}.top .btn{border-color:#6681b1;background:#17345e;color:#fff}.top .btn:hover{background:#284e84}.btn.mini{min-height:34px;padding:4px 9px;font-size:.83rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{padding:16px}.card.feature{border-color:#c3d6fd;background:#f6f9ff}
+.pill{display:inline-block;font-size:.79rem;font-weight:700;padding:3px 8px;background:#edf2f8;color:#344e70;border-radius:7px}.pill.blue{background:var(--soft);color:#1e50ad}.pill.green{background:var(--greenbg);color:var(--green)}.pill.amber{background:var(--amberbg);color:var(--amber)}.pill.red{background:var(--redbg);color:var(--red)}
+.stack{display:grid;gap:12px}.drop{padding:23px;border:1px dashed #8caee9;border-radius:13px;background:#f4f8ff}.drop.drag{outline:3px solid #6192fa}.drop h2{margin:0 0 6px}
+.files{list-style:none;padding:0;margin:12px 0 0}.files li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.filename{overflow-wrap:anywhere;min-width:0}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;font-size:.9rem}th,td{border-bottom:1px solid var(--line);padding:11px 9px;vertical-align:top}th{background:#f1f5fb;color:#27476f;font-weight:750}td{min-width:95px}.compare td{min-width:210px}.compare th[scope=row]{min-width:108px;position:sticky;left:0;z-index:1}.compare thead th{min-width:210px}
+label{font-weight:640;font-size:.9rem}input[type=text],select{border:1px solid #aebfe0;border-radius:8px;padding:7px 9px;color:var(--ink);background:white;min-height:40px}input[type=text]{width:min(100%,400px)}select{max-width:100%}input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue);vertical-align:middle}
+details{padding:8px 0}summary{cursor:pointer;font-weight:700;color:#244a83}.padded{margin-top:13px}.controls{border-top:1px solid var(--line);padding-top:14px;margin-top:18px}.spaced{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}textarea{width:100%;font:inherit;min-height:78px;resize:vertical;border:1px solid #aebfe0;border-radius:8px;padding:8px}
+.empty{padding:19px;border:1px dashed #b6c8dd;background:#f7faff;border-radius:12px;color:var(--quiet)}.quote{border-left:3px solid #96b5f0;margin:9px 0;padding-left:13px;color:#29486f}.text-preview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:430px;overflow:auto;background:#f4f7fc;border:1px solid var(--line);border-radius:10px;padding:15px;font: .87rem/1.7 "Microsoft YaHei",sans-serif}
+dialog{border:1px solid var(--line);border-radius:17px;padding:21px;width:min(680px,calc(100% - 24px));color:var(--ink);max-height:86vh}dialog::backdrop{background:#0b1c3e99}dialog h2{font-size:1.24rem;margin:0 0 12px}.paper{margin:16px 0;padding:24px;border:1px solid var(--line);background:#f8faff}.paper p{font-size:1rem}.top-status{font-size:.83rem;color:#d0e0ff}
+@media(max-width:850px){.shell{grid-template-columns:1fr;padding:16px}.nav{padding:9px}.nav h2,.side-meta{display:none}.nav-steps{display:flex;gap:3px;overflow:auto}.step{min-width:max-content;width:auto;padding:6px 8px}aside{position:static}.top-inner{padding:12px 16px}.hero,.panel{padding:17px}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.spaced,.files li{align-items:flex-start}.top-actions .top-status{display:none}.hero{margin-bottom:12px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="brand"><div class="mark" aria-hidden="true">研</div><div>研究选题向导<small>个人工作区 · 试用原型</small></div></div>
+  <div class="top-actions"><span class="top-status" id="save-status"></span><button class="btn mini" data-action="trial">试用记录</button><button class="btn mini" data-action="manage">项目管理</button></div>
+</div></header>
+<div class="shell">
+  <aside><nav class="nav" aria-label="选题步骤"><h2>选题流程</h2><div class="nav-steps" id="steps"></div></nav><section class="side-meta" id="side-meta"></section></aside>
+  <main id="main"></main>
+</div>
+<input type="file" id="file-input" accept=".pdf,application/pdf" multiple hidden>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="spaced"><h2 id="dialog-title"></h2><button class="btn mini" data-action="close-dialog">关闭</button></div>
+  <div id="dialog-body"></div>
+</dialog>
+<script>
+"use strict";
+const LIB = {
+  a:{title:"课堂 AI 反馈与写作修改",author:"林澄等",year:2025,object:"两所中学，126 名学生",method:"四周对照研究",result:"AI 反馈组当堂修改更完整。",limit:"未测量延时写作表现。",pages:{4:"相比教师常规书面反馈，AI 反馈组在当堂修改的完整性评分上更高。",7:"受课程安排限制，本研究未在结课后测量学生独立写作表现。"}},
+  b:{title:"自动反馈在跨校写作课堂中的表现",author:"周予等",year:2025,object:"四所中学，208 名学生",method:"八周准实验",result:"周末独立写作未观察到显著改善。",limit:"学校间任务和评分口径有差异。",pages:{5:"自动反馈组的周末独立写作总分与对照组差异不显著。各校采用的题目与评分表不完全一致。",8:"后续研究应在不同学校使用一致的写作任务与评分标准。"}},
+  c:{title:"师生协同反馈的课堂实施记录",author:"陈岚等",year:2026,object:"一所中学，3 个班",method:"课堂观察与材料编码",result:"教师二次反馈后，学生更常解释修改原因。",limit:"未分离反馈来源与教师提示的作用。",partial:[9],pages:{3:"观察资料显示，教师追加提问后，学生在修订稿中更频繁解释修改原因。",6:"本设计无法区分 AI 反馈与教师追加提问对修改理由的独立作用。"}},
+  d:{title:"跨校 AI 反馈延时效果的追踪研究",author:"许溪等",year:2026,object:"四所中学，226 名学生",method:"统一评分，六周延时测量",result:"六周后仍有小幅效果，学校间差异存在。",limit:"未报告职业教育样本。",pages:{4:"在统一写作任务和评分口径下，AI 反馈组六周后独立写作得分仍小幅提高，但效果因学校而异。",7:"研究未覆盖职业教育。现有结果只能解释参与研究的普通中学。"}},
+  e:{title:"校园写作课程安排记录",author:"样例编委",year:2026,object:"普通中学写作课程",method:"课程安排记录",result:"列出课时及教学主题。",limit:"未提取",pages:{2:"课程每周安排两课时，包含开题、资料收集与课堂讨论。本文为课程安排，不报告组间实证结果。"}}
+};
+const records = {
+  g1:{title:"缺少延时效果的可比证据",type:"证据覆盖不足",origin:"作者明确提出",dimension:"研究时点与独立写作",need:["a"],counter:["d"],refs:[["a",7,"支持"],["d",4,"反证"]],todo:"补查采用同一评分口径、间隔至少四周的独立写作研究。"},
+  g1n:{title:"延时证据已出现，仍需核查职业教育情境",type:"证据覆盖不足",origin:"多篇文献对照推断",dimension:"比较普通中学与职业教育的样本覆盖",need:["a","d"],counter:["d"],refs:[["a",7,"范围"],["d",4,"原缺口的反证"],["d",7,"支持新范围"]],todo:"核查职业教育场景是否已有使用相同指标的延时追踪。"},
+  g2:{title:"当堂修订与独立写作的效果不可直接等同",type:"结论不一致",origin:"多篇文献对照推断",dimension:"任务、测量时间和评分口径",need:["a","b"],counter:["b"],refs:[["a",4,"支持"],["b",5,"相反证据"]],todo:"核对两项研究测量工具，再找使用同任务、同评分口径的比较材料。"},
+  g3:{title:"反馈来源与教师追问的作用尚未分开",type:"方法或测量限制",origin:"作者明确提出",dimension:"反馈来源与介入条件",need:["c"],counter:[],refs:[["c",3,"背景"],["c",6,"支持"]],todo:"补查分别控制教师追问与 AI 提示的实验或实施记录。"}
+};
+const ideas = {
+  g1:{title:"AI 反馈的学习效果能保持多久？",question:"普通中学学生接受 AI 反馈后，四周后独立写作表现是否改变？",scope:"普通中学，四至六周追踪",value:"区分即时修订效果与持续学习效果",method:"统一评分的延时对照研究",data:"可追踪的学生写作稿",resource:"writing",time:"至少 6 周",novel:"检索相同对象、延时间隔和写作指标的研究。"},
+  g1n:{title:"延时效果能迁移到职业教育吗？",question:"职业教育学生使用 AI 反馈后，六周时的独立写作表现如何变化？",scope:"职业教育，六周追踪",value:"考察已报道的普通中学效果是否能迁移",method:"同一评分口径下的延时对照",data:"职业学校的纵向写作数据",resource:"writing",time:"至少 8 周",novel:"查职业教育场景中具备延时对照的写作研究。"},
+  g2:{title:"如何解释即时与独立写作的结果差异？",question:"统一对象和测量定义后，两类任务的效果方向是否仍不同？",scope:"已纳入及后续可以公开获得的课堂研究",value:"判断差异是否与任务和评分定义有关",method:"证据对照和测量口径编码",data:"公开文献与测量说明",resource:"public",time:"约 2–3 周",novel:"补查是否已有同任务、同测量口径的比较。"},
+  g3:{title:"教师追问会如何改变反馈的使用方式？",question:"在保留 AI 反馈的条件下，教师追问是否改变学生解释修改理由的方式？",scope:"一个教学点，比较有无教师追加提问",value:"分离两种可能同时起效的教学措施",method:"课堂对照与修订稿编码",data:"可对照的课堂记录及修订稿",resource:"classroom",time:"约 4–6 周",novel:"补查把教师追问作为独立因素的研究。"}
+};
+const baseIds=["a","b","c"];
+const steps=["导入文献","确认范围","核查缺口","比较选题","导出简报"];
+const storage="research-topic-prototype-v1";
+const trialStorage="research-topic-trial-v1";
+const taskNames={T1:"T1 · 开始选题",T2:"T2 · 确认材料",T3:"T3 · 回查证据",T4:"T4 · 比较与导出",T5:"T5 · 修正与重跑",T6:"T6 · 暂缓与恢复"};
+const trackActions={go:"打开步骤",load:"载入演示样例","add-counter":"加入示例反证","include-all":"批量纳入样例","include-none":"清空纳入范围",run:"提交样例分析",retry:"重试分析","retry-file":"重试读取样例",evidence:"打开样例原文",choose:"记录选题或暂缓",download:"请求下载简报","delete-doc":"打开样例删除确认","confirm-delete":"确认删除样例","remove-own":"移除自备清单项",reset:"清除项目"};
+const $=q=>document.querySelector(q);
+const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const h=(str,...vals)=>str.reduce((out,part,i)=>out+part+(i<vals.length?esc(vals[i]):""),"");
+const btn=(label,a,style="",id="")=>h`<button class="btn ${style}" data-action="${a}" data-id="${id}">${label}</button>`;
+const tag=(label,tone="")=>h`<span class="pill ${tone}">${label}</span>`;
+const fresh=()=>({step:0,own:[],docs:[],picked:[],theme:"",conditions:{writing:"?",public:"yes",classroom:"?",weeks:"?"},versions:[],current:null,seq:0,fileSeq:0,failNext:false,exportFail:false});
+let s=fresh(), local=true, notice="", noticeTone=""; const timers=new Map();
+try{const saved=localStorage.getItem(storage);if(saved)s=JSON.parse(saved)}catch{local=false}
+let trial=null, trialLocal=true;
+try{const saved=localStorage.getItem(trialStorage);if(saved)trial=JSON.parse(saved)}catch{trialLocal=false}
+function save(){try{localStorage.setItem(storage,JSON.stringify(s));local=true}catch{local=false}}
+function saveTrial(){
+  try{
+    if(trial)localStorage.setItem(trialStorage,JSON.stringify(trial));
+    else localStorage.removeItem(trialStorage);
+    trialLocal=true;
+  }catch{trialLocal=false}
+}
+function track(label){
+  if(!trial||trial.ended)return;
+  if(trial.events.length===500){trial.capped=true;saveTrial();return}
+  trial.events.push({second:Math.max(0,Math.round((Date.now()-trial.start)/1000)),step:steps[s.step],task:trial.active?.key||"",label});
+  saveTrial();
+}
+function displayTime(ms){
+  const second=Math.max(0,Math.round(ms/1000));
+  return `${Math.floor(second/60)} 分 ${second%60} 秒`;
+}
+function cleanLine(text){return String(text??"").replace(/[\r\n|]/g," ").trim()}
+function downloadText(file,content){
+  const href=URL.createObjectURL(new Blob([content],{type:"text/markdown;charset=utf-8"}));
+  const a=document.createElement("a");a.href=href;a.download=file;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(href),2000);
+}
+function trialPanel(message=""){
+  const intro='<p class="quiet small">开启后，在本机记录任务用时和关键操作名。记录不包含自备文件名、PDF 正文、研究方向或资源选择。备注由你主动填写，请避免写入姓名、文件名或私人信息。</p>';
+  const alert=message?h`<p class="banner" role="status">${message}</p>`:"";
+  if(!trial){
+    showDialog("试用记录",intro+alert+`<div class="form-row padded"><label for="trial-code">试用代号</label><input id="trial-code" type="text" maxlength="24" placeholder="例如 S01" autocomplete="off"></div><div class="padded">${btn("开始记录","trial-start","primary")}</div>`);
+    return;
+  }
+  const active=trial.active;
+  const taskControls=trial.ended?'<p class="banner good">试用已结束。现在可以下载记录。</p>':active?
+    `<div class="padded"><strong>${esc(taskNames[active.key])} · 进行中</strong><p><label for="trial-note">问题或观察（可选）</label><textarea id="trial-note" maxlength="600" placeholder="你在哪一步停住？原本以为会发生什么？"></textarea></p><div class="actions">
+    ${btn("独立完成","trial-done","primary","独立完成")}${btn("提示后完成","trial-done","","提示后完成")}${btn("未完成","trial-done","","未完成")}</div></div>`:
+    `<div class="form-row padded"><label for="trial-task">选择任务</label><select id="trial-task">${options(taskNames,Object.keys(taskNames).find(k=>!trial.tasks.some(x=>x.key===k))||"T1")}</select>${btn("开始该任务","trial-task-start","primary")}</div>`;
+  const rows=trial.tasks.map(t=>h`<tr><td>${t.key}</td><td>${displayTime(t.seconds*1000)}</td><td>${t.result}</td><td>${t.note||"未填写"}</td></tr>`).join("");
+  showDialog("试用记录",intro+alert+`<div class="pills">${tag(trial.code,"blue")}${tag(trial.ended?"已结束":"记录中",trial.ended?"":"green")}${tag(`关键操作 ${trial.events.length} 条`)}</div>
+  ${trialLocal?"":'<p class="banner warning">此环境无法跨刷新保存试用记录，请在关闭或刷新前下载。</p>'}
+  ${taskControls}${rows?`<div class="scroll padded"><table><thead><tr><th>任务</th><th>用时</th><th>完成情况</th><th>观察</th></tr></thead><tbody>${rows}</tbody></table></div>`:""}
+  <div class="controls actions">${trial.ended?"":btn("结束试用","trial-end")}${btn("下载试用记录","trial-download",trial.ended?"primary":"")}${btn("清除试用记录","trial-clear-ask","danger mini")}</div>`);
+}
+function finishTask(result,note=""){
+  const t=trial.active;
+  if(!t)return;
+  track("任务结束（"+result+"）");
+  trial.tasks.push({key:t.key,seconds:Math.max(0,Math.round((Date.now()-t.start)/1000)),result,note:note.trim().slice(0,600)});
+  trial.active=null;saveTrial();
+}
+function trialReport(){
+  const lines=["# 选题向导试用记录","",`试用代号：${trial.code}`,`状态：${trial.ended?"已结束":"记录中（本次导出为快照）"}`,
+    `记录时长：${displayTime((trial.ended||Date.now())-trial.start)}`,"","## 任务结果","",
+    "| 任务 | 用时 | 完成情况 | 观察 |","|---|---|---|---|",
+    ...trial.tasks.map(t=>`| ${t.key} | ${displayTime(t.seconds*1000)} | ${t.result} | ${cleanLine(t.note)||"未填写"} |`)];
+  if(!trial.tasks.length)lines.push("| 暂无完成的任务 | 不适用 | 未记录 | 不适用 |");
+  if(trial.active)lines.push("",`当前进行中：${trial.active.key}`);
+  lines.push("","## 关键操作","",...trial.events.map(e=>`- ${e.second} 秒 · ${e.task||"任务外"} · ${e.step} · ${e.label}`));
+  if(trial.capped)lines.push("","关键操作达到 500 条本机记录上限。任务计时和手动结果仍可记录。");
+  return lines.join("\n")+"\n";
+}
+function flash(msg,tone=""){notice=msg;noticeTone=tone}
+function move(i){s.step=i;notice="";save();render();window.scrollTo(0,0);$("#page-title")?.focus({preventScroll:true})}
+function version(){return s.versions.find(v=>v.id===s.current&&v.status==="完成")}
+function docIds(){return [...new Set(s.picked.filter(id=>s.docs.includes(id)&&LIB[id]))].sort()}
+function options(obj,val){return Object.entries(obj).map(([v,label])=>h`<option value="${v}"`+(v===val?" selected":"")+h`>${label}</option>`).join("")}
+function name(id){return LIB[id]?.title||({"a-copy":"课堂 AI 反馈与写作修改（重复件）","broken":"受保护的附件（示例）"}[id]||id)}
+function draftKey(p){return JSON.stringify([p.ids,p.theme,p.conditions,p.excluded,p.failed])}
+function snapshot(){
+  const ids=docIds();
+  return {ids,theme:s.theme,conditions:{...s.conditions},
+    excluded:s.docs.filter(id=>id!=="broken"&&!s.picked.includes(id)).sort(),
+    failed:s.docs.filter(id=>id==="broken")};
+}
+function isOld(v){return v&&draftKey(v)!==draftKey(snapshot())}
+function evidenceFor(g,v){return g.refs.filter(([id,p])=>v.ids.includes(id)&&LIB[id]?.pages[p])}
+function gaps(v){
+  if(!v)return [];
+  return [v.ids.includes("d")?"g1n":"g1","g2","g3"].filter(key=>records[key].need.every(id=>v.ids.includes(id)));
+}
+function feasibility(t,v){
+  const c=v.conditions, access=c[t.resource], weeks=Number(c.weeks);
+  const min=t.resource==="public"?2:t.resource==="classroom"?4:t.time.includes("8")?8:6;
+  return access==="no"||(weeks&&weeks<min)?"不可行":access!=="yes"||!weeks?"有条件":"可行";
+}
+function candidates(v){
+  const weight={"可行":0,"有条件":1,"不可行":2};
+  return gaps(v).map(key=>({key,...ideas[key],state:feasibility(ideas[key],v)}))
+    .sort((a,b)=>weight[a.state]-weight[b.state] || ["g1n","g1","g2","g3"].indexOf(a.key)-["g1n","g1","g2","g3"].indexOf(b.key)).slice(0,5);
+}
+const recommend=v=>candidates(v).find(t=>t.state!=="不可行");
+const backup=v=>candidates(v).filter(t=>t.state!=="不可行")[1];
+function condition(t,v){const other=backup(v);return t?`需要确认「${t.data}」可取得，且能投入${t.time}。条件不成立时${other?`可改选「${other.title}」`:"暂缓并补查可用材料"}。`:"当前没有可推荐的方案。先补充证据，或调整数据与时间条件。"}
+function page(title,lead,html){return h`<section class="hero"><div class="eyebrow">论文选题 · ${steps[s.step]}</div><h1 id="page-title" tabindex="-1">${title}</h1><p>${lead}</p></section>`+html}
+function showDialog(title,html){$("#dialog-title").textContent=title;$("#dialog-body").innerHTML=html;if(!$("#dialog").open)$("#dialog").showModal()}
+function refs(g,v){return evidenceFor(g,v).map(([id,p,role])=>btn(`${role} · ${name(id)} · 第 ${p} 页`,"evidence","mini",`${v.id}:${id}:${p}`)).join(" ")}
+function versionBar(v){
+  const complete=s.versions.filter(x=>x.status==="完成").slice().reverse();
+  return `<div class="panel"><div class="form-row"><label for="version-select">查看分析版本</label><select id="version-select">${options(Object.fromEntries(complete.map(x=>[x.id,`V${x.id} · ${x.ids.length} 篇${isOld(x)?" · 历史快照":""}`])),String(v.id))}</select>${tag("预置样例分析","blue")}</div>
+  <p class="small quiet">纳入 ${v.ids.length} 篇 · ${v.ids.map(name).map(esc).join("、")}。主题为「${esc(v.theme||"未指定")}」。</p>
+  ${v.failed.length?`<p class="small quiet">分析时不可读 ${v.failed.length} 份 · ${v.failed.map(name).map(esc).join("、")}</p>`:""}
+  ${isOld(v)?`<p class="small"><strong>当前显示历史快照。</strong> 草稿范围、主题或资源条件已不同。 ${btn("返回草稿并重跑","go","mini","1")}</p>`:""}</div>`;
+}
+function taskBar(){
+  const tasks=s.versions.filter(v=>v.status==="运行中"||v.status==="失败");
+  return tasks.map(v=>`<div class="banner ${v.status==="失败"?"error":""}"><strong>分析 V${v.id} · ${v.status}</strong>　${v.status==="失败"?"样例模拟超时。纳入快照和之前的结果已保留。":"正在处理样例快照，你可以继续修改草稿。"} ${v.status==="失败"?btn("重试该快照","retry","mini",v.id):""}</div>`).join("");
+}
+function importView(){
+  const owned=s.own.map(f=>`<li><div class="filename"><strong>${esc(f.name)}</strong><div class="quiet small">${esc(f.size)} · 仅清单 · 未纳入分析</div></div>${btn("移除","remove-own","mini",f.id)}</li>`).join("");
+  return page("从一批文献开始","自备 PDF 只登记文件清单。载入预置案例可体验完整的选题流程。",`
+    <div class="panel drop" id="drop"><h2>选择自备 PDF</h2><p class="quiet">可多选或拖入。只记录文件名和大小，浏览器不会读取正文或向外发送文件。</p>
+    ${btn("选择 PDF 文件","pick","primary")}<ul class="files">${owned||'<li class="quiet">尚未选择自备文件</li>'}</ul></div>
+    <div class="panel"><div class="spaced"><div><h2>用预置样例体验分析</h2><p class="quiet">教学样例 · AI 写作反馈。文献和原文页均为合成示例。</p></div>${tag(s.docs.length?`已载入 ${s.docs.length} 份`:"尚未载入","blue")}</div>
+    <div class="actions padded">${btn("载入完整样例","load","primary","full")}${btn("添加反证论文","add-counter")}${btn("载入证据不足样例","load","","sparse")}</div>
+    <details><summary>异常演练</summary><p class="quiet small">完整样例含重复件、不可读件和一篇部分页面不可读的材料。</p><div class="actions">
+    ${btn(s.failNext?"取消模拟分析失败":"下一次分析模拟超时","toggle-fail","mini")}${btn(s.exportFail?"取消模拟导出失败":"下一次导出模拟失败","toggle-export","mini")}</div></details>
+    <div class="controls">${btn("去确认范围","go","primary","1")}</div></div>`);
+}
+function scopeView(){
+  const list=s.docs.map(id=>{
+    const doc=LIB[id], duplicate=id==="a-copy", locked=id==="broken", partial=doc?.partial;
+    const filename=h`<strong>${name(id)}</strong>`+(doc?h`<div class="quiet small">${doc.author} · ${doc.year}</div>`:"");
+    const desc=doc?h`<div><b>研究问题</b> ${doc.title}</div><div><b>对象</b> ${doc.object} · <b>方法</b> ${doc.method}</div><div><b>主要发现</b> ${doc.result}</div><div><b>局限</b> ${doc.limit}</div>`:duplicate?"与主文献相同，只计一篇独立证据。":"样例模拟加密，无法读取。";
+    const status=duplicate?tag("重复","amber"):locked?tag("无法解析","red"):partial?tag(`部分可读 · 第 ${partial.join("、")} 页失败`,"amber"):tag("可纳入","green");
+    const choice=locked?btn("重试读取","retry-file","mini",id):duplicate&&!s.docs.includes("a")?'<span class="quiet small">主文献已删除</span>':`<label><input type="checkbox" class="include" data-id="${id}" ${s.picked.includes(id)?"checked":""}> 纳入</label>`;
+    return `<tr><td>${filename}</td><td>${status}</td><td class="small">${desc}</td><td>${choice}<div class="padded">${btn("删除","delete-doc","mini danger",id)}</div></td></tr>`;
+  }).join("");
+  return page("确认本次分析范围","勾选用于分析的样例文献。自备 PDF 仅显示清单，不会成为证据来源。",`
+    <div class="panel"><div class="form-row"><label for="theme">研究方向（可选）</label><input id="theme" type="text" placeholder="可留空，例如 AI 写作反馈" value="${esc(s.theme)}">${btn("使用样例主题","theme-sample","mini")}</div></div>
+    <div class="panel"><h2>样例分析范围</h2><div class="pills">${tag(`样例纳入 ${docIds().length} 篇`,"green")}${tag(`样例未纳入 ${s.docs.filter(i=>i!=="broken"&&!s.picked.includes(i)).length} 份`)}${tag(`样例无法解析 ${s.docs.includes("broken")?1:0} 份`,"amber")}</div>
+    <div class="actions padded">${btn("纳入全部可读样例","include-all","mini")}${btn("清空纳入范围","include-none","mini")}${btn("添加反证论文","add-counter","mini")}</div>
+    ${list?`<div class="scroll padded"><table><thead><tr><th>材料</th><th>读取状态</th><th>文献要点</th><th>纳入决定</th></tr></thead><tbody>${list}</tbody></table></div>`:"<p class='empty'>尚无样例文献。返回导入页可载入一个样例。</p>"}
+    <div class="controls actions">${btn("返回导入","go","","0")}${btn("确认范围并开始分析","run","primary")}</div></div>
+    <div class="panel"><h2>自备 PDF 清单 · ${s.own.length} 份</h2><p class="quiet">此清单不计入上方样例纳入篇数。原型从未读取这些 PDF 的正文。</p>
+    ${s.own.length?`<details><summary>查看自备文件清单（${s.own.length}）</summary><ul>${s.own.map(f=>h`<li>${f.name} · ${f.size}</li>`).join("")}</ul></details>`:""}</div>`);
+}
+function noAnalysis(){return '<div class="panel"><p class="empty">还没有可查看的完成版本。先确认至少一篇可读样例文献，再开始分析。</p>'+btn("去确认范围","go","primary","1")+"</div>"}
+function gapsView(){
+  const v=version(), cards=gaps(v).map(k=>{
+    const g=records[k], hasCounter=evidenceFor(g,v).some(([, ,r])=>r.includes("反"));
+    return `<article class="card"><div class="pills">${tag(g.type,"blue")}${tag(g.origin)}${k==="g1n"?tag("已缩窄","amber"):""}</div>
+    <h3 class="padded">${esc(g.title)}</h3><p><strong>比较维度</strong>　${esc(g.dimension)}</p>
+    <p class="small quiet">${hasCounter?"包含可回查的相反证据。":"本次纳入材料中未展示对应反证。"}判断仅适用于本次样例范围。</p>
+    <div class="actions">${refs(g,v)}</div><p class="padded"><strong>下一步</strong>　${esc(g.todo)}</p></article>`;
+  }).join("");
+  return page("查看缺口与原文证据","点开证据核对原句和页码。添加反证后，可以重跑并比较新旧结论。",v?versionBar(v)+`<div class="panel stack">${cards||'<p class="empty">材料覆盖不足。本次没有可据以生成选题的缺口。请补查报告研究对象、方法、结果或作者局限的实证论文。</p>'}<div class="actions">${btn("返回范围确认","go","","1")}${btn("去比较选题","go","primary","3")}</div></div>`:noAnalysis());
+}
+function controls(){
+  const resource={"?":"待核",yes:"可取得",no:"不可取得"};
+  const specs=[["writing","纵向写作数据",resource],["public","公开研究资料",resource],["classroom","课堂实施记录",resource],["weeks","可投入时间",{"?":"待核",2:"2 周",4:"4 周",6:"6 周",8:"8 周或以上"}]];
+  return specs.map(([key,label,choices])=>h`<div><label for="c-${key}">${label}</label> <select class="condition" id="c-${key}" data-id="${key}">`+options(choices,s.conditions[key])+"</select></div>").join("");
+}
+function compareView(){
+  const v=version();
+  if(!v)return page("比较候选选题","用相同字段比较各题的证据和可行性，查看什么时候应改选。",noAnalysis());
+  const list=candidates(v), best=recommend(v);
+  const fields=[
+    ["研究问题",t=>esc(t.question)],["范围",t=>esc(t.scope)],["研究价值",t=>esc(t.value)],
+    ["证据和反证",t=>refs(records[t.key],v)],["数据或材料",t=>esc(t.data)],
+    ["方法与时间",t=>esc(t.method+" · "+t.time)],["创新性待核",t=>esc(t.novel)]
+  ];
+  const table=list.length?`<div class="scroll"><table class="compare"><thead><tr><th scope="col">比较维度</th>${list.map(t=>`<th scope="col">${esc(t.title)}<br>${tag(t.state,t.state==="可行"?"green":t.state==="不可行"?"red":"amber")}</th>`).join("")}</tr></thead><tbody>
+  ${fields.map(([label,render])=>`<tr><th scope="row">${label}</th>${list.map(t=>`<td>${render(t)}</td>`).join("")}</tr>`).join("")}
+  <tr><th scope="row">我的决定</th>${list.map(t=>`<td>${btn(v.choice===t.key?"已选为优先题":"选择此题","choose",v.choice===t.key?"primary mini":"mini",t.key)}</td>`).join("")}</tr></tbody></table></div>`:"<p class='empty'>0 个合格候选。建议先补查能定位到研究方法、结果或局限的全文，再回来分析。</p>";
+  return page("比较选题与可行性","先核对证据，再判断你手里的数据、时间和方法能否支持这个选题。",versionBar(v)+
+    `<div class="panel"><h2>我的研究条件</h2><p class="quiet small">修改条件会形成草稿。点击重新分析后，推荐才按新条件更新。</p><div class="form-row padded">${controls()}</div><div class="padded">${btn("按当前条件重新分析","run","primary")}</div></div>
+    <div class="panel"><h2>${best?`优先建议 · ${esc(best.title)}`:"建议暂缓选题"}</h2><p>${esc(condition(best,v))}</p>
+    ${best?`<div class="actions padded">${btn("采纳系统建议","choose","primary",best.key)}${refs(records[best.key],v)}</div>`:""}</div>
+    <div class="panel"><h2>候选比较 · ${list.length} 题</h2>${table}
+    <div class="controls actions">${btn("返回缺口","go","","2")}${btn("记录暂缓","choose","","pause")}${btn("查看简报","go","primary","4")}</div></div>`);
+}
+function markdown(v){
+  const list=candidates(v), best=recommend(v), choice=list.find(t=>t.key===v.choice);
+  const lines=["# 选题简报","","> 交互原型 · 预置合成样例，与自备文件无关。","",`分析版本：V${v.id}`,`研究方向：${v.theme||"未指定"}`,
+    `纳入 ${v.ids.length} 篇：${v.ids.map(id=>`${LIB[id].author}（${LIB[id].year}）《${name(id)}》`).join("、")}`,`未纳入：${v.excluded.map(name).join("、")||"无"}`,`无法解析：${v.failed.map(name).join("、")||"无"}`,"",
+    `系统建议：${best?best.title:"暂缓"}`,`建议条件：${condition(best,v)}`,`个人决定：${choice?choice.title:v.choice==="pause"||!list.length?"暂缓选题":"尚未选择"}`,"","## 候选比较与原文证据",""];
+  for(const t of list){
+    const g=records[t.key];
+    lines.push(`### ${t.title}`,`- 研究问题：${t.question}`,`- 范围与价值：${t.scope} / ${t.value}`,`- 可行性：${t.state}，${t.data}，${t.method}，${t.time}`,`- 缺口：${g.title}`,`- 创新性待核：${t.novel}`);
+    for (const [id,p,role] of evidenceFor(g,v)) lines.push(`- ${role}：${name(id)} PDF 第 ${p} 页，「${LIB[id].pages[p]}」`);
+    lines.push(`- 补查动作：${g.todo}`,"");
+  }
+  if(!list.length||v.choice==="pause") lines.push("## 暂缓与补查","",list.length?"已记录暂缓。请先核实数据获取、可用时间及材料覆盖。":"当前材料无法定位到足以支持选题的局限或跨篇比较依据。","下一步：补查有研究对象、方法及实证结果的全文，再更新纳入范围。");
+  return lines.join("\n")+"\n";
+}
+function exportView(){
+  const v=version();
+  if(!v)return page("带走选题简报","下载当前分析版本的 Markdown 简报。",noAnalysis());
+  const list=candidates(v);
+  return page("核对并导出简报","简报保留系统建议、你的决定、分析版本和原文出处。",versionBar(v)+
+    `<div class="panel"><h2>简报预览</h2>${list.length&&!v.choice?'<p class="banner warning">先记录一个优先选题，或选择暂缓，再下载简报。</p>':""}
+    <pre class="text-preview">${esc(markdown(v))}</pre><div class="controls actions">
+    ${btn("返回比较页","go","","3")}${btn("下载 Markdown","download","primary")}</div></div>`);
+}
+function render(){
+  const v=version();
+  $("#steps").innerHTML=steps.map((label,i)=>h`<button class="step" data-action="go" data-id="${i}"`+(i===s.step?' aria-current="step"':"")+h`><span>${i+1}</span><span>${label}</span></button>`).join("");
+  $("#side-meta").innerHTML=`<h3>项目状态</h3><p>自备 PDF 清单 ${s.own.length} 份</p><p>样例草稿纳入 ${docIds().length} 篇</p><p>${v?`正在查看 V${v.id}${isOld(v)?"（历史快照）":""}`:"尚未完成样例分析"}</p><p>原型仅在当前浏览器保存。</p>`;
+  $("#save-status").textContent=local?"本机保存":"本次会话";
+  document.querySelector(".top [data-action=trial]").textContent=trial&&!trial.ended?"试用记录 · 进行中":"试用记录";
+  const views=[importView,scopeView,gapsView,compareView,exportView];
+  $("#main").innerHTML=(notice?`<div class="banner ${noticeTone}" role="status">${esc(notice)}</div>`:"")+taskBar()+views[s.step]();
+}
+function upload(list){
+  let added=0, skipped=0;
+  for(const f of list){
+    if(!f.name.toLowerCase().endsWith(".pdf")){skipped++;continue}
+    const size=f.size<1024?`${f.size} B`:f.size<1048576?`${(f.size/1024).toFixed(1)} KB`:`${(f.size/1048576).toFixed(1)} MB`;
+    if(s.own.some(x=>x.name===f.name&&x.bytes===f.size)){skipped++;continue}
+    s.own.push({id:++s.fileSeq,name:f.name,size,bytes:f.size});added++;
+  }
+  flash(`清单新增 ${added} 份${skipped?`，跳过 ${skipped} 份重复文件或非 PDF`:""}。未读取正文。`,added?"good":"warning");
+  track(added?"已登记自备文件到清单":"选择文件后未新增清单项");save();render();
+}
+function run(){
+  const snap=snapshot();
+  if(!snap.ids.length){flash("没有纳入可分析的样例。请先在「确认范围」勾选至少一篇。","warning");render();return}
+  const prev=[...s.versions].reverse().find(v=>draftKey(v)===draftKey(snap)&&v.status!=="已撤销");
+  if(prev&&prev.status==="完成"){s.current=prev.id;move(2);flash(`正在查看已有快照 V${prev.id}。`);render();return}
+  if(prev&&prev.status==="运行中"){flash(`V${prev.id} 正在运行，已保留当前任务。`);render();return}
+  if(prev&&prev.status==="失败"){schedule(prev,false);return}
+  const v={...snap,id:++s.seq,choice:null,status:"运行中"};
+  s.versions.push(v);const fail=s.failNext;s.failNext=false;schedule(v,fail);
+}
+function schedule(v,fail){
+  if(timers.has(v.id))return;
+  v.status="运行中";v.failOnFinish=fail;save();flash(`已提交分析 V${v.id}。`);render();
+  timers.set(v.id,setTimeout(()=>{
+    timers.delete(v.id);
+    if(!s.versions.includes(v)||v.status==="已撤销")return;
+    v.status=fail?"失败":"完成";track(fail?"样例分析失败":"样例分析完成");
+    if(!fail && s.versions.at(-1)===v && !isOld(v)){s.current=v.id;s.step=2}
+    flash(fail?`V${v.id} 模拟超时，可重试。`:`V${v.id} 已完成。`,fail?"error":"good");save();render();
+  },800));
+}
+function download(){
+  const v=version();
+  if(!v)return;
+  if(candidates(v).length&&!v.choice){flash("请返回比较页先选择一个题目，或记录暂缓。","warning");render();return}
+  if(s.exportFail){s.exportFail=false;save();track("样例简报下载失败");flash("样例模拟下载失败，简报和选择已保留。再次点击可重试。","error");render();return}
+  downloadText(`选题简报-V${v.id}.md`,markdown(v));
+  track("已发起简报下载");flash(`已发起下载「选题简报-V${v.id}.md」。`,"good");render();
+}
+const actions={
+  trial:()=>trialPanel(),
+  "trial-start":()=>{
+    const code=$("#trial-code")?.value.trim();
+    if(!code||!/^[a-zA-Z0-9_-]{1,24}$/.test(code)){trialPanel("请用字母、数字、短横线或下划线填写匿名代号，例如 S01。");return}
+    trial={code,start:Date.now(),ended:null,tasks:[],events:[],active:null};
+    track("开启试用记录");render();trialPanel("已开始记录，可选择一项试用任务。");
+  },
+  "trial-task-start":()=>{
+    const key=$("#trial-task")?.value;
+    if(!trial||trial.ended||trial.active||!taskNames[key])return;
+    trial.active={key,start:Date.now()};track("任务开始");$("#dialog").close();flash(`正在记录 ${taskNames[key]}。完成后从顶部打开试用记录。`,"good");
+  },
+  "trial-done":result=>{
+    if(!trial?.active||!["独立完成","提示后完成","未完成"].includes(result))return;
+    finishTask(result,$("#trial-note")?.value||"");trialPanel("任务结果已记录。");
+  },
+  "trial-end":()=>{
+    if(!trial||trial.ended)return;
+    finishTask("未完成",$("#trial-note")?.value||"");track("结束试用");trial.ended=Date.now();saveTrial();render();trialPanel();
+  },
+  "trial-download":()=>{
+    if(!trial)return;
+    downloadText(`试用记录-${trial.code}.md`,trialReport());trialPanel("已发起下载。你可以把下载的 Markdown 文件发给主持人。");
+  },
+  "trial-clear-ask":()=>showDialog("确认清除试用记录",`<p>本机试用记录会被清除。请先保存需要交回的记录。</p>${btn("确认清除记录","trial-clear","danger")} ${btn("返回试用记录","trial")}`),
+  "trial-clear":()=>{trial=null;saveTrial();render();trialPanel("试用记录已清除，可使用新代号开始。")},
+  go:id=>move(Number(id)),
+  pick:()=>$("#file-input").click(),
+  "remove-own":id=>{s.own=s.own.filter(x=>x.id!==Number(id));flash("已从自备清单移除。","good")},
+  load:id=>{
+    const newDocs=id==="full"?[...baseIds,"a-copy","broken"]:["e"];
+    s.docs=[...new Set([...s.docs,...newDocs])];
+    s.picked=id==="full"?baseIds.slice():["e"];
+    flash(id==="full"?"已载入完整样例并勾选三篇可读文献，请确认范围。":"已添加证据不足样例，草稿仅勾选课程安排记录。","good");
+    s.step=1;
+  },
+  "add-counter":()=>{if(!s.docs.includes("d"))s.docs.push("d");if(!s.picked.includes("d"))s.picked.push("d");flash("已把反证论文加入草稿并勾选。确认范围并重跑后可查看变化。","good")},
+  "theme-sample":()=>{s.theme="AI 写作反馈的课堂效果";flash("已更新草稿研究方向。")},
+  "include-all":()=>{s.picked=s.docs.filter(id=>LIB[id]);flash(`已勾选 ${s.picked.length} 篇可读样例。`)},
+  "include-none":()=>{s.picked=[];flash("已取消所有纳入；历史分析仍可查看。")},
+  "retry-file":()=>flash("已重试该样例。文件仍受保护，未纳入分析。","warning"),
+  "toggle-fail":()=>{s.failNext=!s.failNext;flash(s.failNext?"已开启模拟超时。创建一个新分析时将触发。":"已取消模拟超时。")},
+  "toggle-export":()=>{s.exportFail=!s.exportFail;flash(s.exportFail?"下一次下载将模拟失败，可再次点击下载重试。":"已取消模拟导出失败。")},
+  run,
+  retry:id=>{const v=s.versions.find(x=>x.id===Number(id)&&x.status==="失败");if(v)schedule(v,false)},
+  evidence:id=>{
+    const [seq,doc,page]=id.split(":");const v=s.versions.find(x=>x.id===Number(seq)&&x.status==="完成");
+    const data=LIB[doc];
+    if(!v?.ids.includes(doc)||!data?.pages[page]){showDialog("证据不可用","<p>这条证据已被删除或不属于当前分析快照。</p>");return}
+    showDialog("回查原文页",h`<div class="pills"><span class="pill blue">V${seq} · 预置模拟 PDF 页</span><span class="pill">第 ${page} 页</span></div><article class="paper"><h3>${data.title}</h3><p class="small quiet">${data.author} · ${data.year}</p><p class="quote">${data.pages[page]}</p></article><p class="small quiet">原句与页序为本地演示数据。自备文件未被读取。</p>`);
+  },
+  choose:id=>{
+    const v=version();if(!v)return;
+    v.choice=id;flash(id==="pause"?"已记录暂缓决定，可查看简报。":"已保留你的选择，可查看简报。","good");
+  },
+  download,
+  manage:()=>showDialog("项目管理",`<p>本机保存草稿、分析快照和自备文件清单。文件内容不会上传。同一个浏览器轮流使用时，下一个人可能看到这份项目。</p>
+    <p class="quiet">原型没有线上账号或共享下载链接。删除项目会清理本机项目数据。试用记录可以在「试用记录」中单独下载或清除。</p>
+    ${btn("删除当前项目","ask-reset","danger")}`),
+  "close-dialog":()=>$("#dialog").close(),
+  "ask-reset":()=>showDialog("确认删除当前项目",`<p>将清除全部草稿、分析版本与自备文件清单。可在首页重新载入演示样例。</p>${btn("确认删除","reset","danger")} ${btn("取消","close-dialog")}`),
+  reset:()=>{for(const t of timers.values())clearTimeout(t);timers.clear();s=fresh();$("#dialog").close();flash("项目已清除，可开始新项目。","good")},
+  "delete-doc":id=>{
+    const versions=s.versions.filter(v=>v.status!=="已撤销"&&v.ids.includes(id)).map(v=>"V"+v.id);
+    showDialog("确认删除样例文件",h`<p>将删除「${name(id)}」。${versions.length?`下列分析版本及对应导出会撤销：${versions.join("、")}。`:"没有分析版本引用该材料。"}</p>`+btn("确认删除","confirm-delete","danger",id)+" "+btn("取消","close-dialog"));
+  },
+  "confirm-delete":id=>{
+    s.docs=s.docs.filter(i=>i!==id);s.picked=s.picked.filter(i=>i!==id);
+    if(id==="a")s.picked=s.picked.filter(i=>i!=="a-copy");
+    for(const v of s.versions){
+      v.excluded=v.excluded.filter(x=>x!==id);v.failed=v.failed.filter(x=>x!==id);
+      if(v.ids.includes(id)){clearTimeout(timers.get(v.id));timers.delete(v.id);v.status="已撤销";v.ids=[];v.choice=null;v.theme="";v.conditions={};v.excluded=[];v.failed=[]}
+    }
+    if(!version())s.current=[...s.versions].reverse().find(v=>v.status==="完成")?.id??null;
+    $("#dialog").close();flash("已删除材料，受影响的历史结果和导出已撤销。","good");
+  }
+};
+document.addEventListener("click",event=>{
+  const button=event.target.closest("[data-action]");if(!button)return;
+  const action=actions[button.dataset.action];if(!action)return;
+  if(trackActions[button.dataset.action])track(trackActions[button.dataset.action]);
+  action(button.dataset.id);save();
+  if(!$("#dialog").open&&!["go","pick","close-dialog"].includes(button.dataset.action))render();
+});
+document.addEventListener("change",event=>{
+  const x=event.target;
+  if(x.id==="file-input"){upload(x.files);x.value="";return}
+  if(x.classList.contains("include")){
+    track("调整样例纳入决定");
+    const id=x.dataset.id==="a-copy"?"a":x.dataset.id;
+    if(x.checked){if(!s.picked.includes(id))s.picked.push(id);if(x.dataset.id==="a-copy"&&!s.picked.includes("a-copy"))s.picked.push("a-copy")}
+    else{s.picked=s.picked.filter(i=>i!==x.dataset.id);if(id==="a"&&x.dataset.id==="a")s.picked=s.picked.filter(i=>i!=="a-copy")}
+  }else if(x.classList.contains("condition")){s.conditions[x.dataset.id]=x.value;track("修改研究条件")}
+  else if(x.id==="version-select"){s.current=Number(x.value);track("切换分析版本")}
+  else if(x.id==="theme"){s.theme=x.value.trim();save();return}
+  else return;
+  notice="";save();render();
+});
+document.addEventListener("input",event=>{if(event.target.id==="theme"){s.theme=event.target.value.trim();save()}});
+for(const name of ["dragover","dragleave","drop"])document.addEventListener(name,event=>{
+  const zone=event.target.closest("#drop");if(!zone)return;event.preventDefault();
+  zone.classList.toggle("drag",name==="dragover");
+  if(name==="drop")upload(event.dataTransfer.files);
+});
+for(const v of s.versions)if(v.status==="运行中")schedule(v,!!v.failOnFinish);
+render();
+</script>
+</body>
+</html>

@@ -19,3 +19,8 @@ python app.py --port 8765
 应用仅监听本机地址。请使用启动窗口提供的登录链接。PDF 与项目数据保存在本机。仓库不会包含使用者上传的资料。
 
 GitHub Pages 提供项目入口、可下载的本机 MVP 和交互演示。Python 服务在启动完整 MVP 后运行。
+
+## 项目提交材料
+
+- [查看提交目录](./2026210531-周振宇-缺口挖掘助手/)
+- [下载项目提交 ZIP](https://zhouzhou477.github.io/research-topic-guide/course-submission.zip)
