@@ -249,10 +249,10 @@ function compareView(){
   ${fields.map(([label,render])=>`<tr><th scope="row">${label}</th>${list.map(t=>`<td>${render(t)}</td>`).join("")}</tr>`).join("")}
   <tr><th scope="row">我的决定</th>${list.map(t=>`<td>${btn(v.choice===t.key?"已选为优先题":"选择此题","choose",v.choice===t.key?"primary mini":"mini",t.key)}</td>`).join("")}</tr></tbody></table></div>`:"<p class='empty'>0 个合格候选。建议先补查能定位到研究方法、结果或局限的全文，再回来分析。</p>";
   return page("比较选题与可行性","先核对证据，再判断你手里的数据、时间和方法能否支持这个选题。",versionBar(v)+
-    `<div class="panel"><h2>我的研究条件</h2><p class="quiet small">修改条件会形成草稿。点击重新分析后，推荐才按新条件更新。</p><div class="form-row padded">${controls()}</div><div class="padded">${btn("按当前条件重新分析","run","primary")}</div></div>
+    `<div class="panel"><h2>我的研究条件</h2>${isOld(v)?`<p class="banner warning">下方仍是 V${v.id} 的推荐。应用当前草稿的条件后，再选择和导出新版本。</p>`:'<p class="quiet small">修改条件后需要重新分析，推荐才会更新。</p>'}<div class="form-row padded">${controls()}</div><div class="padded">${btn("按当前条件重新分析","run","primary")}</div></div>
     <div class="panel"><h2>${best?`优先建议 · ${esc(best.title)}`:"建议暂缓选题"}</h2><p>${esc(condition(best,v))}</p>
     ${best?`<div class="actions padded">${btn("采纳系统建议","choose","primary",best.key)}${refs(records[best.key],v)}</div>`:""}</div>
-    <div class="panel"><h2>候选比较 · ${list.length} 题</h2>${table}
+    <div class="panel"><h2>候选比较 · ${list.length} 题</h2><p class="quiet small">题目数量取决于本次纳入的样例能支持多少个独立方向，最多展示 5 题。可返回确认范围，检查是否遗漏可读样例。找到反证时，可加入后重跑，核对缺口是否缩窄或消失。</p>${table}
     <div class="controls actions">${btn("返回缺口","go","","2")}${btn("记录暂缓","choose","","pause")}${btn("查看简报","go","primary","4")}</div></div>`);
 }
 function markdown(v){
@@ -274,7 +274,7 @@ function exportView(){
   if(!v)return page("带走选题简报","下载当前分析版本的 Markdown 简报。",noAnalysis());
   const list=candidates(v);
   return page("核对并导出简报","简报保留系统建议、你的决定、分析版本和原文出处。",versionBar(v)+
-    `<div class="panel"><h2>简报预览</h2>${list.length&&!v.choice?'<p class="banner warning">先记录一个优先选题，或选择暂缓，再下载简报。</p>':""}
+    `<div class="panel"><h2>简报预览</h2>${isOld(v)?`<p class="banner warning">此处下载的是 V${v.id} 历史简报。要按当前草稿生成简报，请返回比较页重新分析。</p>`:""}${list.length&&!v.choice?'<p class="banner warning">先记录一个优先选题，或选择暂缓，再下载简报。</p>':""}
     <pre class="text-preview">${esc(markdown(v))}</pre><div class="controls actions">
     ${btn("返回比较页","go","","3")}${btn("下载 Markdown","download","primary")}</div></div>`);
 }
@@ -288,14 +288,16 @@ function render(){
   $("#main").innerHTML=(notice?`<div class="banner ${noticeTone}" role="status">${esc(notice)}</div>`:"")+taskBar()+views[s.step]();
 }
 function upload(list){
-  let added=0, skipped=0;
+  let added=0, duplicates=0, invalid=0;
   for(const f of list){
-    if(!f.name.toLowerCase().endsWith(".pdf")){skipped++;continue}
+    if(!f.name.toLowerCase().endsWith(".pdf")){invalid++;continue}
     const size=f.size<1024?`${f.size} B`:f.size<1048576?`${(f.size/1024).toFixed(1)} KB`:`${(f.size/1048576).toFixed(1)} MB`;
-    if(s.own.some(x=>x.name===f.name&&x.bytes===f.size)){skipped++;continue}
+    if(s.own.some(x=>x.name===f.name&&x.bytes===f.size)){duplicates++;continue}
     s.own.push({id:++s.fileSeq,name:f.name,size,bytes:f.size});added++;
   }
-  flash(`清单新增 ${added} 份${skipped?`，跳过 ${skipped} 份重复文件或非 PDF`:""}。未读取正文。`,added?"good":"warning");
+  const skipped=duplicates+invalid;
+  const reasons=[duplicates?`同名同大小且已在清单中 ${duplicates} 份`:"",invalid?`非 PDF ${invalid} 份`:""].filter(Boolean);
+  flash(`清单新增 ${added} 份${skipped?`，跳过 ${skipped} 份（${reasons.join("、")}）`:""}。未读取正文。`,added?"good":"warning");
   track(added?"已登记自备文件到清单":"选择文件后未新增清单项");save();render();
 }
 function run(){
