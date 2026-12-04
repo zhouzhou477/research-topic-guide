@@ -6,6 +6,8 @@ import os
 import re
 import secrets
 import sqlite3
+import subprocess
+import sys
 import threading
 import uuid
 import webbrowser
@@ -22,6 +24,7 @@ from analysis import analyze, normalize, profile
 ROOT = Path(__file__).resolve().parent
 COOKIE = "research_mvp_session"
 LIMITS = {"files": 30, "bytes": 15 * 1024 * 1024, "pages": 180}
+PDF_TIMEOUT = 30
 READABLE = {"readable", "partial"}
 
 
@@ -36,6 +39,26 @@ def clean(value, cap):
 def read_document(raw):
     if not raw.startswith(b"%PDF-"):
         raise ValueError("文件不是有效的 PDF。")
+    try:
+        result = subprocess.run(
+            [sys.executable, "-B", str(ROOT / "app.py"), "--pdf-worker"],
+            input=raw,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            timeout=PDF_TIMEOUT,
+            check=True,
+        )
+        response = json.loads(result.stdout)
+    except subprocess.TimeoutExpired as error:
+        raise ValueError(f"PDF 读取超时（{PDF_TIMEOUT} 秒），请尝试另存或拆分后重新导入。") from error
+    except (OSError, subprocess.CalledProcessError, ValueError) as error:
+        raise ValueError("PDF 损坏或无法读取。") from error
+    if "error" in response:
+        raise ValueError(response["error"])
+    return response["document"]
+
+
+def extract_document(raw):
     try:
         reader = PdfReader(io.BytesIO(raw))
         if reader.is_encrypted:
@@ -76,13 +99,16 @@ def read_document(raw):
             "pages": pages if result in READABLE else []}
 
 
-def create_app(data_dir, token="test-token"):
+def create_app(data_dir, token=None):
+    if token is None:
+        token = secrets.token_urlsafe(24)
     app = Flask(__name__, static_folder=str(ROOT / "static"))
     app.config["MAX_CONTENT_LENGTH"] = LIMITS["files"] * LIMITS["bytes"] + 1024 * 1024
     app.config["MAX_FORM_PARTS"] = 100
     data_dir = Path(data_dir).resolve()
     data_dir.mkdir(parents=True, exist_ok=True)
     lock = threading.RLock()
+    pdf_slot = threading.Lock()
     initial = {"ids": [], "topic": "", "conditions": {"data_access": "unknown", "weeks": None, "methods": ""}}
 
     @contextmanager
@@ -184,7 +210,7 @@ def create_app(data_dir, token="test-token"):
     def state():
         with database() as db:
             return jsonify(documents=list_documents(db), versions=versions_for_state(db), draft=get_draft(db),
-                           limits=LIMITS, privacy="所有文献和分析均保存在本机；没有外部上传或外部模型。")
+                           limits=LIMITS, privacy="文献与分析保存在本机未加密的数据库中。共享电脑请使用样例，试用结束可删除当前项目。")
 
     @app.post("/api/documents")
     def upload():
@@ -208,7 +234,8 @@ def create_app(data_dir, token="test-token"):
                 else:
                     digest = hashlib.sha256(content).hexdigest()
                     try:
-                        result = read_document(content)
+                        with pdf_slot:
+                            result = read_document(content)
                         pages = result.pop("pages")
                         if not result["title"]:
                             result["title"] = filename
@@ -475,4 +502,11 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--pdf-worker"]:
+        try:
+            response = {"document": extract_document(sys.stdin.buffer.read())}
+        except ValueError as error:
+            response = {"error": str(error)}
+        sys.stdout.buffer.write(jsonstr(response).encode("utf-8"))
+    else:
+        main()
